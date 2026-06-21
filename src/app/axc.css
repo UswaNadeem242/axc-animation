@@ -1,0 +1,992 @@
+/* ============================================================
+   AXC Global — Animated Intro Styles
+   Light Theme · Red & Blue Palette · Fully Responsive
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+  /* Screenshot: soft blush-red on left → white center → slate-blue/indigo on right */
+  background: linear-gradient(105deg,
+      #f5c6c6 0%,
+      #fce8e8 15%,
+      #ffffff 38%,
+      #ffffff 62%,
+      #d0d6ee 82%,
+      #8993c8 100%);
+}
+
+/* ============================================================
+   PAGE WRAPPER
+   ============================================================ */
+.axc-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ============================================================
+   BACKGROUND IMAGE LAYERS
+   Only visible on hover — light blended overlay
+   ============================================================ */
+.bg-layer {
+  position: absolute;
+  inset: -30px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  filter: brightness(1.1) saturate(1.2);
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+  transform: scale(1.05);
+  mix-blend-mode: multiply;
+}
+
+/* On hover — show image blended into gradient */
+/* .bg-layer.bg-active {
+  opacity: 0.35;
+} */
+
+/* ── Thin light overlay to keep readability on hover ── */
+/* .bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+} */
+
+/* On hover — show image blended into gradient */
+.bg-layer.bg-active {
+  opacity: 0.5;
+}
+
+/* ── Thin light overlay to keep readability on hover ── */
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.25) 100%);
+}
+
+/* ============================================================
+   DECORATIVE GLOWS
+   ============================================================ */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deco-circle.dc1 {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  left: -180px;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, transparent 68%);
+  animation: dcPulse 7s ease-in-out infinite;
+}
+
+.deco-circle.dc2 {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  right: -150px;
+  background: radial-gradient(circle, rgba(29, 47, 111, 0.10) 0%, transparent 68%);
+  animation: dcPulse 7s ease-in-out infinite 2.5s;
+}
+
+.deco-circle.dc3 {
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.06) 0%, transparent 68%);
+  animation: dc3Float 9s ease-in-out infinite 1s;
+}
+
+@keyframes dcPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes dc3Float {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -58%) scale(1.1);
+  }
+}
+
+/* Fine grid lines — subtle on light bg */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(29, 47, 111, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 47, 111, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ============================================================
+   CORNER LABELS
+   ============================================================ */
+.corner-brand {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  z-index: 20;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(29, 47, 111, 0.45);
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3.4s forwards;
+}
+
+.corner-status {
+  position: absolute;
+  top: 26px;
+  right: 30px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(29, 47, 111, 0.45);
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3.6s forwards;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  }
+
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+/* ============================================================
+   MAIN CONTENT CONTAINER
+   ============================================================ */
+.axc-main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  margin-top: -60px;
+}
+
+/* ============================================================
+   FOOTER CONTAINER
+   ============================================================ */
+.axc-footer {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Tagline ── */
+.tagline {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: rgba(29, 47, 111, 0.5);
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeSlideDown 0.9s cubic-bezier(0.22, 1, 0.36, 1) 3.0s forwards;
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   LETTERS ROW
+   ============================================================ */
+.letters-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  overflow: visible !important;
+}
+
+/* ── Individual letter column ── */
+.letter-col {
+  flex: 1;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding: 12px 20px 24px;
+  border-radius: 24px;
+  position: relative;
+  transition: background 0.5s ease;
+}
+
+.letter-col:hover {
+  /* background: rgba(29, 47, 111, 0.05); */
+  background: rgba(29, 47, 111, 0.05);
+}
+
+#col-x.letter-col:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+/* Vertical divider between columns */
+.letter-col:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 18%;
+  height: 64%;
+  width: 1px;
+  background: linear-gradient(to bottom,
+      transparent,
+      rgba(29, 47, 111, 0.18),
+      transparent);
+  opacity: 0;
+  animation: fadeIn 0.6s ease 3.0s forwards;
+}
+
+/* ============================================================
+   BIG LETTER
+   ============================================================ */
+.big-letter-wrap {
+  width: 1em;
+  height: 1em;
+  font-size: clamp(90px, 12vw, 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+.big-letter {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -4px;
+  display: block;
+  font-size: 1em;
+  /* GPU-composited transitions */
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.45s ease,
+    opacity 0.45s ease,
+    filter 0.45s ease,
+    text-shadow 0.45s ease;
+  will-change: transform, filter;
+}
+
+/* Default letter colors to match screenshot */
+#col-a .big-letter,
+#col-c .big-letter {
+  color: #1d2f6f;
+  text-shadow: 0 2px 20px rgba(29, 47, 111, 0.12);
+}
+
+#col-x .big-letter {
+  color: #ef4444;
+  text-shadow: 0 2px 20px rgba(239, 68, 68, 0.15);
+}
+
+/* ── Row hover states ── */
+/* Non-hovered: shrink + fade */
+.letters-row:has(.letter-col:hover) .letter-col:not(:hover) .big-letter {
+  transform: scale(0.38);
+  opacity: 0.2;
+  filter: none;
+}
+
+/* Hovered A or C → bright navy glow */
+#col-a:hover .big-letter,
+#col-c:hover .big-letter {
+  transform: scale(2.2);
+  color: #1d2f6f;
+  text-shadow:
+    0 0 60px rgba(29, 47, 111, 0.70),
+    0 0 120px rgba(29, 47, 111, 0.30);
+  filter: drop-shadow(0 0 28px rgba(29, 47, 111, 0.55));
+}
+
+/* Hovered X → bright red glow */
+#col-x:hover .big-letter {
+  transform: scale(2.2);
+  color: #ef4444;
+  text-shadow:
+    0 0 60px rgba(239, 68, 68, 0.85),
+    0 0 140px rgba(239, 68, 68, 0.35);
+  filter: drop-shadow(0 0 36px rgba(239, 68, 68, 0.65));
+}
+
+/* ============================================================
+   INTRO ANIMATION — X appears first, then A & C split out
+   ============================================================ */
+
+/* X: scales in huge, pauses, then shrinks to final position */
+#col-x .big-letter {
+  animation: xIntro 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes xIntro {
+  0% {
+    transform: scale(3.2);
+    opacity: 0;
+    filter: blur(24px) brightness(1.5);
+    color: #ef4444;
+    text-shadow: 0 0 120px rgba(239, 68, 68, 0.9);
+  }
+
+  12% {
+    opacity: 1;
+    filter: blur(0) brightness(1.3);
+    transform: scale(3.2);
+    color: #ef4444;
+    text-shadow: 0 0 80px rgba(239, 68, 68, 0.7);
+  }
+
+  52% {
+    transform: scale(3.2);
+    filter: blur(0) brightness(1.1);
+    text-shadow: 0 0 60px rgba(239, 68, 68, 0.45);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: none;
+    color: #ef4444;
+    text-shadow: 0 2px 20px rgba(239, 68, 68, 0.15);
+  }
+}
+
+/* A: hidden → appears from center → slides to left */
+#col-a {
+  opacity: 0;
+  animation: colAEntry 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+}
+
+@keyframes colAEntry {
+  0% {
+    opacity: 0;
+    transform: translateX(120%) scale(0.2);
+    filter: blur(12px);
+  }
+
+  35% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  75% {
+    transform: translateX(-4%) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: none;
+  }
+}
+
+/* C: hidden → appears from center → slides to right */
+#col-c {
+  opacity: 0;
+  animation: colCEntry 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+}
+
+@keyframes colCEntry {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) scale(0.2);
+    filter: blur(12px);
+  }
+
+  35% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  75% {
+    transform: translateX(4%) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: none;
+  }
+}
+
+/* ============================================================
+   ICON STAGE
+   ============================================================ */
+.icon-stage {
+  height: 52px;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  /* always above the scaled big-letter */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.fly-icon {
+  position: absolute;
+  font-size: 26px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.dir-left {
+  transform: translateX(-130px) scale(0.5);
+}
+
+.dir-right {
+  transform: translateX(130px) scale(0.5);
+}
+
+.dir-bottom {
+  transform: translateY(48px) scale(0.4);
+}
+
+.letter-col:hover .fly-icon.dir-left {
+  animation: flyLeft 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-col:hover .fly-icon.dir-right {
+  animation: flyRight 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-col:hover .fly-icon.dir-bottom {
+  animation: popUp 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes flyLeft {
+  0% {
+    transform: translateX(-130px) scale(0.5);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateX(6px) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flyRight {
+  0% {
+    transform: translateX(130px) scale(0.5);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateX(-6px) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes popUp {
+  0% {
+    transform: translateY(48px) scale(0.4);
+    opacity: 0;
+  }
+
+  55% {
+    transform: translateY(-10px) scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Mini floating icons */
+.mini-icon {
+  position: absolute;
+  font-size: 13px;
+  opacity: 0;
+}
+
+.m1 {
+  top: 4px;
+  left: 18%;
+}
+
+.m2 {
+  top: 4px;
+  right: 18%;
+}
+
+.letter-col:hover .m1 {
+  animation: miniPop 0.4s ease 0.5s forwards;
+}
+
+.letter-col:hover .m2 {
+  animation: miniPop 0.4s ease 0.72s forwards;
+}
+
+@keyframes miniPop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-30deg);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ============================================================
+   LABEL BLOCK
+   ============================================================ */
+.label-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 54px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 2.9s forwards;
+}
+
+.label-item-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* A & C labels = navy */
+.label-main {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1d2f6f;
+}
+
+.label-sub {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(29, 47, 111, 0.65);
+}
+
+/* X labels = red */
+#col-x .label-main {
+  color: #ef4444;
+}
+
+#col-x .label-sub {
+  color: rgba(239, 68, 68, 0.7);
+}
+
+.coming-pill {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ef4444;
+  /* margin: 12px 0; */
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: rgba(239, 68, 68, 0.07);
+}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.divider {
+  width: 80%;
+  max-width: 480px;
+  height: 1px;
+  background: linear-gradient(to right,
+      transparent,
+      rgba(239, 68, 68, 0.15),
+      rgba(239, 68, 68, 0.55),
+      rgba(239, 68, 68, 0.15),
+      transparent);
+  margin: 11px 0;
+  /* margin: 20px 0 0 20px; */
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3.1s forwards;
+}
+
+/* ============================================================
+   SECTION EYEBROW
+   ============================================================ */
+.section-eyebrow {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ef4444;
+  /* margin-top: 20px; */
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3.2s forwards;
+}
+
+/* ============================================================
+   COUNTRIES ROW
+   ============================================================ */
+.countries-row {
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 3.3s forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.country-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 10px;
+  border-radius: 16px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+}
+
+.country-btn:hover {
+  transform: translateY(-10px);
+}
+
+.flag-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flag-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+      rgba(239, 68, 68, 0.08),
+      rgba(239, 68, 68, 0.75),
+      rgba(239, 68, 68, 0.08),
+      rgba(239, 68, 68, 0.75),
+      rgba(239, 68, 68, 0.08));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: spinRing 4s linear infinite;
+}
+
+.country-btn:hover .flag-wrap::before,
+.country-btn.selected .flag-wrap::before {
+  opacity: 1;
+}
+
+@keyframes spinRing {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flag-inner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.90);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  position: relative;
+  z-index: 1;
+  border: 1.5px solid rgba(29, 47, 111, 0.14);
+  box-shadow: 0 4px 16px rgba(29, 47, 111, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+
+.country-btn:hover .flag-inner,
+.country-btn.selected .flag-inner {
+  border-color: rgba(239, 68, 68, 0.55);
+  box-shadow:
+    0 0 24px rgba(239, 68, 68, 0.22),
+    0 4px 20px rgba(29, 47, 111, 0.12);
+}
+
+.check-mark {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: #fff;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.5);
+}
+
+.country-btn.selected .check-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.country-name {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(29, 47, 111, 0.55);
+  transition: color 0.3s;
+}
+
+.country-btn:hover .country-name,
+.country-btn.selected .country-name {
+  color: #1d2f6f;
+}
+
+/* ============================================================
+   SKIP LINK
+   ============================================================ */
+.skip-link {
+  /* margin-top: 30px; */
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(29, 47, 111, 0.30);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 16px;
+  position: relative;
+  transition: color 0.3s;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3.8s forwards;
+}
+
+.skip-link::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: rgba(239, 68, 68, 0.4);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link:hover {
+  color: rgba(29, 47, 111, 0.75);
+}
+
+.skip-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   SHARED KEYFRAMES
+   ============================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width: 768px) {
+  .letter-col {
+    padding: 6px 10px 18px;
+  }
+
+  .big-letter-wrap {
+    font-size: clamp(64px, 16vw, 96px);
+  }
+
+  #col-a:hover .big-letter,
+  #col-c:hover .big-letter,
+  #col-x:hover .big-letter {
+    transform: scale(1.85);
+  }
+
+  .letters-row:has(.letter-col:hover) .letter-col:not(:hover) .big-letter {
+    transform: scale(0.35);
+    opacity: 0.20;
+  }
+
+  .countries-row {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .big-letter-wrap {
+    font-size: clamp(52px, 20vw, 78px);
+  }
+
+  #col-a:hover .big-letter,
+  #col-c:hover .big-letter,
+  #col-x:hover .big-letter {
+    transform: scale(1.5);
+  }
+
+  .axc-footer {
+    bottom: 16px;
+  }
+
+  .countries-row {
+    gap: 14px;
+  }
+}
